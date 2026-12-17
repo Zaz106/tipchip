@@ -3,7 +3,10 @@
    Brand values: #6631d7 purple (102 49 215), plus a lighter and a deeper tint. */
 .smoke {
   --rise: 32rem;
-  --spill: 7rem;
+  --spill: 9rem;
+  /* The lower fade runs from the bottom of the spill to this far above the hero's edge,
+     so the densest smoke sits inside the hero and eases out through the boundary. */
+  --ease-up: 7rem;
   position: absolute;
   z-index: 0;
   left: 0;
@@ -12,22 +15,39 @@
   height: calc(var(--rise) + var(--spill));
   overflow: hidden;
   pointer-events: none;
-  /* One mask for both ends: a short, gentle fade below the edge, a long one at the top
-     (so plumes drifting up dissolve instead of being cut off). */
+  /* Smoothstep (S-curve) fades at both ends, 11 stops each: no visible start or stop line. */
   mask-image: linear-gradient(
     to top,
-    transparent 0,
-    rgb(0 0 0 / 0.35) calc(var(--spill) * 0.45),
-    #000 var(--spill),
-    #000 calc(var(--spill) + var(--rise) * 0.45),
-    transparent 100%
+    rgb(0 0 0 / 0.000) calc((var(--spill) + var(--ease-up)) * 0),
+    rgb(0 0 0 / 0.028) calc((var(--spill) + var(--ease-up)) * 0.1),
+    rgb(0 0 0 / 0.104) calc((var(--spill) + var(--ease-up)) * 0.2),
+    rgb(0 0 0 / 0.216) calc((var(--spill) + var(--ease-up)) * 0.3),
+    rgb(0 0 0 / 0.352) calc((var(--spill) + var(--ease-up)) * 0.4),
+    rgb(0 0 0 / 0.500) calc((var(--spill) + var(--ease-up)) * 0.5),
+    rgb(0 0 0 / 0.648) calc((var(--spill) + var(--ease-up)) * 0.6),
+    rgb(0 0 0 / 0.784) calc((var(--spill) + var(--ease-up)) * 0.7),
+    rgb(0 0 0 / 0.896) calc((var(--spill) + var(--ease-up)) * 0.8),
+    rgb(0 0 0 / 0.972) calc((var(--spill) + var(--ease-up)) * 0.9),
+    rgb(0 0 0 / 1.000) calc((var(--spill) + var(--ease-up)) * 1),
+    rgb(0 0 0 / 1.000) calc(var(--spill) + var(--rise) * 0.45 + (100% - var(--spill) - var(--rise) * 0.45) * 0),
+    rgb(0 0 0 / 0.972) calc(var(--spill) + var(--rise) * 0.45 + (100% - var(--spill) - var(--rise) * 0.45) * 0.1),
+    rgb(0 0 0 / 0.896) calc(var(--spill) + var(--rise) * 0.45 + (100% - var(--spill) - var(--rise) * 0.45) * 0.2),
+    rgb(0 0 0 / 0.784) calc(var(--spill) + var(--rise) * 0.45 + (100% - var(--spill) - var(--rise) * 0.45) * 0.3),
+    rgb(0 0 0 / 0.648) calc(var(--spill) + var(--rise) * 0.45 + (100% - var(--spill) - var(--rise) * 0.45) * 0.4),
+    rgb(0 0 0 / 0.500) calc(var(--spill) + var(--rise) * 0.45 + (100% - var(--spill) - var(--rise) * 0.45) * 0.5),
+    rgb(0 0 0 / 0.352) calc(var(--spill) + var(--rise) * 0.45 + (100% - var(--spill) - var(--rise) * 0.45) * 0.6),
+    rgb(0 0 0 / 0.216) calc(var(--spill) + var(--rise) * 0.45 + (100% - var(--spill) - var(--rise) * 0.45) * 0.7),
+    rgb(0 0 0 / 0.104) calc(var(--spill) + var(--rise) * 0.45 + (100% - var(--spill) - var(--rise) * 0.45) * 0.8),
+    rgb(0 0 0 / 0.028) calc(var(--spill) + var(--rise) * 0.45 + (100% - var(--spill) - var(--rise) * 0.45) * 0.9),
+    rgb(0 0 0 / 0.000) calc(var(--spill) + var(--rise) * 0.45 + (100% - var(--spill) - var(--rise) * 0.45) * 1)
   );
 }
 
 @media (width < 768px) {
   .smoke {
     --rise: 22rem;
-    --spill: 4rem;
+    --spill: 6rem;
+    --ease-up: 6rem;
   }
 }
 
