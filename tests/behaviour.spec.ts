@@ -125,14 +125,14 @@ test("tip card: Confirm tip shows no amount, and Other doesn't grab focus", asyn
   await expect(card.getByLabel("Your amount")).not.toBeFocused();
 });
 
-test("white buttons hover purple with white text and a white outline", async ({ page }) => {
+test("white buttons hover purple with white text and no visible outline", async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 950 });
   await page.goto("/");
   const button = page.locator("#top .btnSecondary").first();
   await button.hover();
   await expect(button).toHaveCSS("background-color", "rgb(102, 49, 215)");
   await expect(button).toHaveCSS("color", "rgb(255, 255, 255)");
-  await expect(button).toHaveCSS("border-top-color", "rgb(255, 255, 255)");
+  await expect(button).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
 });
 
 test("every icon is a Lucide icon (only the logo and the brand mark are custom)", async ({ page }) => {

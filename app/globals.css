@@ -435,7 +435,7 @@ textarea {
 .btnSecondary:hover,
 .btnSecondary:focus-visible {
   background: var(--purple);
-  border-color: var(--white);
+  border-color: transparent;
   color: var(--white);
 }
 

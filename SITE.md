@@ -41,7 +41,7 @@ scroll down and returns on scroll up. Below 1024 a burger opens a full-height me
 - The hero smoke (`components/ui/Smoke.tsx`) is one layer: solid Purple along the hero's bottom edge, rising and
   fading to White, with a short soft fade spilling into the next section (no seam). The hero clips sideways only,
   and the section after it sits above the smoke (`position: relative; z-index: 1`).
-- White (secondary) buttons hover Purple with White text and a White outline.
+- White (secondary) buttons hover Purple with White text and a transparent outline.
 - The hero stickers are static, lift clear of the card on tablets, and are hidden on phones (below 768).
 - A refresh always starts at the top (inline script in `app/layout.tsx`).
 
