@@ -1,0 +1,21 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--logo);
+  text-decoration: none;
+  border-radius: 0.375rem;
+}
+
+/* Height drives the size; the width follows the 1818 × 550 viewBox. */
+.wordmark {
+  height: 2.5rem;
+  width: auto;
+  aspect-ratio: 1818 / 550;
+}
+
+@media (width < 420px) {
+  .wordmark {
+    height: 2.125rem;
+  }
+}

@@ -1,0 +1,195 @@
+/* Purple smoke, solid along its parent's bottom edge. --rise is how far it climbs
+   into the parent, --spill how far it fades into the section below.
+   Brand values: #6631d7 purple (102 49 215), plus a lighter and a deeper tint. */
+.smoke {
+  --rise: 32rem;
+  --spill: 7rem;
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--spill) * -1);
+  height: calc(var(--rise) + var(--spill));
+  overflow: hidden;
+  pointer-events: none;
+  /* One mask for both ends: a short, gentle fade below the edge, a long one at the top
+     (so plumes drifting up dissolve instead of being cut off). */
+  mask-image: linear-gradient(
+    to top,
+    transparent 0,
+    rgb(0 0 0 / 0.35) calc(var(--spill) * 0.45),
+    #000 var(--spill),
+    #000 calc(var(--spill) + var(--rise) * 0.45),
+    transparent 100%
+  );
+}
+
+@media (width < 768px) {
+  .smoke {
+    --rise: 22rem;
+    --spill: 4rem;
+  }
+}
+
+/* The body of the smoke: solid through the edge, thinning to white above it. */
+.smoke::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgb(102 49 215) 0,
+    rgb(102 49 215) calc(var(--spill) + var(--rise) * 0.1),
+    rgb(102 49 215 / 0.8) calc(var(--spill) + var(--rise) * 0.22),
+    rgb(102 49 215 / 0.48) calc(var(--spill) + var(--rise) * 0.38),
+    rgb(102 49 215 / 0.2) calc(var(--spill) + var(--rise) * 0.58),
+    rgb(102 49 215 / 0.06) calc(var(--spill) + var(--rise) * 0.78),
+    rgb(102 49 215 / 0) 100%
+  );
+}
+
+.smoke[data-paused="true"] > span {
+  animation-play-state: paused;
+}
+
+/* ---------- Plumes: puffs that rise out of the solid edge, grow and thin out ---------- */
+
+.plume {
+  position: absolute;
+  bottom: calc(var(--spill) - 6rem);
+  width: 36%;
+  aspect-ratio: 1.3 / 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--c), transparent);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: rise var(--dur) linear var(--delay) infinite;
+}
+
+@media (width < 768px) {
+  .plume {
+    width: 70%;
+  }
+}
+
+@keyframes rise {
+  0% {
+    transform: translate(0, 30%) scale(0.6) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(var(--x), -95%) scale(1.5) rotate(var(--r));
+    opacity: 0;
+  }
+}
+
+.p1 {
+  --c: rgb(102 49 215 / 0.75);
+  --dur: 9s;
+  --delay: 0s;
+  --x: 18%;
+  --r: 25deg;
+  left: -10%;
+}
+
+.p2 {
+  --c: rgb(140 98 233 / 0.65);
+  --dur: 11s;
+  --delay: -4s;
+  --x: -12%;
+  --r: -30deg;
+  left: 8%;
+}
+
+.p3 {
+  --c: rgb(86 34 196 / 0.7);
+  --dur: 8s;
+  --delay: -6s;
+  --x: 14%;
+  --r: 20deg;
+  left: 26%;
+}
+
+.p4 {
+  --c: rgb(102 49 215 / 0.7);
+  --dur: 12s;
+  --delay: -2s;
+  --x: -18%;
+  --r: -22deg;
+  left: 44%;
+}
+
+.p5 {
+  --c: rgb(140 98 233 / 0.6);
+  --dur: 10s;
+  --delay: -8s;
+  --x: 10%;
+  --r: 35deg;
+  left: 58%;
+}
+
+.p6 {
+  --c: rgb(86 34 196 / 0.7);
+  --dur: 9.5s;
+  --delay: -3s;
+  --x: -14%;
+  --r: -18deg;
+  left: 72%;
+}
+
+.p7 {
+  --c: rgb(102 49 215 / 0.72);
+  --dur: 11.5s;
+  --delay: -7s;
+  --x: -20%;
+  --r: 28deg;
+  left: 86%;
+}
+
+/* ---------- Swirls: light currents sliding through the purple, so it never looks flat ---------- */
+
+.swirl {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  animation: swirl var(--dur) ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes swirl {
+  from {
+    transform: translateX(calc(var(--x) * -1)) rotate(calc(var(--r) * -1)) scaleX(1);
+  }
+  to {
+    transform: translateX(var(--x)) rotate(var(--r)) scaleX(1.25);
+  }
+}
+
+.s1 {
+  --dur: 7s;
+  --delay: -2s;
+  --x: 22%;
+  --r: 8deg;
+  left: 10%;
+  bottom: calc(var(--spill) + var(--rise) * 0.2);
+  width: 45%;
+  height: calc(var(--rise) * 0.22);
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.4), transparent);
+}
+
+.s2 {
+  --dur: 9s;
+  --delay: -5s;
+  --x: -24%;
+  --r: -10deg;
+  right: 8%;
+  bottom: calc(var(--spill) + var(--rise) * 0.3);
+  width: 40%;
+  height: calc(var(--rise) * 0.2);
+  background: radial-gradient(closest-side, rgb(196 172 246 / 0.5), transparent);
+}

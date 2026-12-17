@@ -1,0 +1,70 @@
+/* Cream panel, same shape as How it works. */
+.section {
+  margin-inline: 1.5rem;
+  background: var(--cream);
+  border-radius: 4rem;
+}
+
+@media (width < 1024px) {
+  .section {
+    margin-inline: 1rem;
+    border-radius: 3rem;
+  }
+}
+
+@media (width < 420px) {
+  .section {
+    margin-inline: 0.5rem;
+    border-radius: 1.75rem;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 6rem;
+  align-items: center;
+}
+
+@media (width < 1440px) {
+  .grid {
+    gap: 4rem;
+  }
+}
+
+@media (width < 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+}
+
+.body {
+  max-width: 46ch;
+  margin-top: var(--space-5);
+}
+
+.benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: var(--space-6);
+}
+
+.benefit {
+  padding: 0.625rem 1.125rem;
+  border-radius: var(--radius-pill);
+  background: var(--lime-tint);
+  border: 1.5px solid var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+}
+
+.benefit:nth-child(odd) {
+  rotate: -1.5deg;
+}
+
+.benefit:nth-child(even) {
+  rotate: 1.5deg;
+}

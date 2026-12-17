@@ -1,0 +1,73 @@
+.section {
+  padding-top: 3rem;
+}
+
+@media (width < 1024px) {
+  .section {
+    padding-top: 2rem;
+  }
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+/* A deliberate statement, bigger than the section headings. */
+.title {
+  font-size: 9rem;
+  line-height: 0.9;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+
+@media (width < 1440px) {
+  .title {
+    font-size: 8rem;
+  }
+}
+
+@media (width < 1024px) {
+  .title {
+    font-size: 6.5rem;
+  }
+}
+
+@media (width < 768px) {
+  .title {
+    font-size: 5rem;
+  }
+}
+
+@media (width < 390px) {
+  .title {
+    font-size: 4.25rem;
+  }
+}
+
+.body {
+  max-width: 36ch;
+  margin-top: var(--space-4);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (width < 420px) {
+  .actions,
+  .actions :global(.btn) {
+    width: 100%;
+  }
+
+  /* The email address is long: let it shrink rather than overflow. */
+  .actions :global(.btn) {
+    white-space: normal;
+    text-align: center;
+  }
+}

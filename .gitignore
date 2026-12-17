@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+
+# Internal business documents and private credentials ("dont touch"):
+# never committed, the GitHub repo is public.
+assets/docs/
+
+# Playwright output and review screenshots
+test-results/
+playwright-report/
+.shots/

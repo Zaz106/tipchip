@@ -1,0 +1,235 @@
+/* From 1024 up: title and copy on the left, the tip card on the right, the pair
+   centred in the first screen under the header. Below 1024 they stack. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+  padding-block: 2.5rem 4rem;
+  /* Clip sideways only: the smoke spills down into the next section. */
+  overflow-x: clip;
+}
+
+/* Short laptop windows (1366 × 650, 1600 × 770): less padding so the pair still fits. */
+@media (width >= 1024px) and (height < 860px) {
+  .hero {
+    padding-block: 1.5rem 2.5rem;
+  }
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34rem;
+  gap: 6rem;
+  align-items: center;
+}
+
+/* Each tier's card width and gap must still leave the title room at the tier's narrowest window. */
+@media (width < 1600px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) 30rem;
+    gap: 4rem;
+  }
+}
+
+@media (width < 1440px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) 28rem;
+    gap: 3.5rem;
+  }
+}
+
+@media (width < 1200px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) 26rem;
+    gap: 3rem;
+  }
+}
+
+@media (width < 1024px) {
+  .hero {
+    min-height: 0;
+    padding-block: 3rem 5rem;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4rem;
+  }
+}
+
+@media (width < 420px) {
+  .hero {
+    padding-block: 2rem 4rem;
+  }
+
+  .grid {
+    gap: 3rem;
+  }
+}
+
+/* ---------- Title ----------
+   A fit-to-width line: "NextTimeMyMan!" is about 8.1 × the font size wide (highlight
+   included), so the size comes from the copy column's own width (container units).
+   It fills the column at every width and scales above 1920 with everything else. */
+.copy {
+  container-type: inline-size;
+}
+
+.title {
+  margin-bottom: 2.5rem;
+  font-size: calc(100cqi / 8.1);
+  line-height: 0.92;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+
+@media (width < 1440px) {
+  .title {
+    margin-bottom: 2rem;
+  }
+}
+
+/* Stacked: fill the width on phones, but don't let tablets get a billboard. */
+@media (width < 1024px) {
+  .title {
+    font-size: min(calc(100cqi / 8.1), 5.25rem);
+  }
+}
+
+@media (width < 768px) {
+  .title {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.titleLine {
+  display: block;
+}
+
+.titleLine :global(.highlight) {
+  display: inline-block;
+  padding-bottom: 0.06em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .titleLine :global(.highlight)::after {
+    animation: swipe 0.9s 0.35s var(--ease-out) both;
+  }
+}
+
+@keyframes swipe {
+  from {
+    transform: skewX(-8deg) scaleX(0);
+  }
+  to {
+    transform: skewX(-8deg) scaleX(1);
+  }
+}
+
+/* ---------- Copy ---------- */
+
+.body {
+  max-width: 32rem;
+  font-size: 1.1875rem;
+  line-height: 1.8125rem;
+}
+
+.body strong {
+  display: block;
+  margin-top: var(--space-2);
+  font-weight: 800;
+}
+
+@media (width < 420px) {
+  .body {
+    font-size: 1.0625rem;
+    line-height: 1.625rem;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+@media (width < 420px) {
+  .actions {
+    margin-top: var(--space-5);
+  }
+
+  .actions :global(.btn) {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---------- Card ---------- */
+
+.cardWrap {
+  position: relative;
+  scroll-margin-top: calc(var(--header-h) + var(--space-6));
+}
+
+@media (width < 1024px) {
+  .cardWrap {
+    justify-self: center;
+    width: 100%;
+    max-width: 30rem;
+  }
+}
+
+.sticker {
+  position: absolute;
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  box-shadow: 0 0.1875rem 0 var(--ink);
+  pointer-events: none;
+}
+
+.stickerOne {
+  top: -1.125rem;
+  right: 8%;
+  background: var(--lime);
+  rotate: 8deg;
+}
+
+.stickerTwo {
+  bottom: 30%;
+  left: -2.75rem;
+  background: var(--white);
+  rotate: -6deg;
+}
+
+/* Stacked (tablets): lift both stickers clear of the card's content. */
+@media (width < 1024px) {
+  .stickerOne {
+    top: -2.25rem;
+  }
+
+  .stickerTwo {
+    bottom: auto;
+    top: 38%;
+    left: -1.5rem;
+  }
+}
+
+/* Phones: no room beside the card, so no stickers. */
+@media (width < 768px) {
+  .sticker {
+    display: none;
+  }
+}

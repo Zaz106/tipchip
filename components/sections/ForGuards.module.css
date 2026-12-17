@@ -1,0 +1,204 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6rem;
+  align-items: center;
+}
+
+@media (width < 1440px) {
+  .grid {
+    gap: 4rem;
+  }
+}
+
+@media (width < 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+}
+
+.points {
+  display: grid;
+  gap: var(--space-3);
+  margin: 3rem 0 var(--space-6);
+}
+
+@media (width < 1024px) {
+  .points {
+    margin-top: 2rem;
+  }
+}
+
+.point {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 4rem;
+  padding: 0.625rem 1.25rem 0.625rem 0.625rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  transition:
+    border-color 0.2s,
+    transform 0.3s var(--ease-pop);
+}
+
+.point:hover {
+  border-color: var(--ink);
+  transform: translateX(0.375rem);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--lime);
+  border: 2px solid var(--ink);
+}
+
+.pointTitle {
+  font-weight: 700;
+}
+
+.pointNote {
+  margin-left: auto;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+@media (width < 420px) {
+  .pointNote {
+    display: none;
+  }
+}
+
+/* The one dark card: Ink surface, Lime for the good days. */
+.calendar {
+  padding: 2.5rem;
+  background: var(--ink);
+  color: var(--white);
+  border-radius: var(--radius-big);
+  box-shadow: var(--shadow-lift);
+}
+
+@media (width < 1024px) {
+  .calendar {
+    width: 100%;
+    max-width: 36rem;
+    justify-self: center;
+  }
+}
+
+@media (width < 420px) {
+  .calendar {
+    padding: 1.5rem 1.25rem;
+    border-radius: 1.5rem;
+  }
+}
+
+.calHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+
+.tag {
+  padding: 0.25rem 0.75rem;
+  border: 1.5px solid var(--white);
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (width < 1200px) {
+  .days {
+    gap: 0.5rem;
+  }
+}
+
+@media (width < 420px) {
+  .days {
+    gap: 0.375rem;
+  }
+}
+
+.day,
+.dayTipped {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+@media (width < 420px) {
+  .day,
+  .dayTipped {
+    font-size: 0.75rem;
+  }
+}
+
+.day {
+  border: 1.5px dashed var(--ink-line);
+  color: #a3a3a3;
+}
+
+.dayTipped {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dayTipped {
+    transform: scale(0);
+    transition: transform 0.4s var(--ease-pop);
+    transition-delay: calc(var(--i) * 25ms + 200ms);
+  }
+
+  [data-visible="true"] .dayTipped {
+    transform: scale(1);
+  }
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.totalValue {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: var(--lime);
+}
+
+@media (width < 420px) {
+  .totalValue {
+    font-size: 3.25rem;
+  }
+}
+
+.totalNote {
+  max-width: 18ch;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+}

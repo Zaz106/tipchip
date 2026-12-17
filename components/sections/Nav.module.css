@@ -1,0 +1,258 @@
+/* Full-width header: logo against the left edge, links and Contact us against the right.
+   Solid white; slides away on scroll down and back on scroll up (Nav.tsx). */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--white);
+  border-bottom: 1px solid transparent;
+  transition:
+    translate 0.35s var(--ease-out),
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.header[data-scrolled="true"] {
+  border-bottom-color: var(--line);
+  box-shadow: 0 0.25rem 1.5rem rgb(36 36 36 / 0.05);
+}
+
+/* Only `translate`, never `transform`: a transform would trap the fixed menu inside the header. */
+.header[data-hidden="true"]:not(:focus-within) {
+  translate: 0 -100%;
+  box-shadow: none;
+}
+
+.bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: var(--header-h);
+  padding-inline: var(--gutter);
+  background: var(--white);
+}
+
+
+.logo {
+  margin-right: auto;
+}
+
+.links {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 1rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.links a:hover {
+  background: var(--lime-tint);
+}
+
+@media (width < 1200px) {
+  .bar {
+    gap: var(--space-4);
+  }
+
+  .links a {
+    padding: 0 0.75rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* ---------- Burger (below 1024 it replaces the links and Contact us) ---------- */
+
+.burger {
+  display: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0.1875rem 0 var(--ink);
+  cursor: pointer;
+  transition:
+    transform 0.25s var(--ease-pop),
+    box-shadow 0.25s var(--ease-out),
+    background-color 0.2s;
+}
+
+.burger:active {
+  transform: translateY(0.125rem);
+  box-shadow: 0 0.0625rem 0 var(--ink);
+}
+
+.header[data-open="true"] .burger {
+  background: var(--white);
+}
+
+@media (width < 1024px) {
+  .links,
+  .cta {
+    display: none;
+  }
+
+  .burger {
+    display: grid;
+  }
+}
+
+/* ---------- Full-screen menu ---------- */
+
+.menu {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  padding-top: var(--header-h);
+  background: var(--white);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 0.5s var(--ease-out),
+    visibility 0s linear 0.5s;
+}
+
+.menu[data-open="true"] {
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+  transition:
+    clip-path 0.5s var(--ease-out),
+    visibility 0s;
+}
+
+/* Never shown at desktop widths, even if left open while resizing. */
+@media (width >= 1024px) {
+  .menu {
+    display: none;
+  }
+}
+
+.menuInner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: var(--space-5) var(--gutter) var(--space-7);
+  border-top: 1px solid var(--line);
+}
+
+.menuLinks {
+  display: grid;
+}
+
+.menuLinks li,
+.menuFoot {
+  opacity: 0;
+  translate: 0 1rem;
+  transition:
+    opacity 0.4s var(--ease-out),
+    translate 0.5s var(--ease-out);
+}
+
+.menu[data-open="true"] .menuLinks li,
+.menu[data-open="true"] .menuFoot {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: calc(var(--i) * 60ms + 120ms);
+}
+
+.menuLinks a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.menuNumber {
+  min-width: 2.25rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.25rem;
+  font-weight: 800;
+  color: var(--purple);
+}
+
+.menuLabel {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.menuArrow {
+  flex-shrink: 0;
+  margin-left: auto;
+  transition: transform 0.3s var(--ease-pop);
+}
+
+.menuLinks a:hover .menuLabel,
+.menuLinks a:focus-visible .menuLabel {
+  text-decoration: underline;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 0.3em;
+  text-underline-offset: -0.12em;
+  text-decoration-skip-ink: none;
+}
+
+.menuLinks a:hover .menuArrow {
+  transform: translateX(0.25rem);
+}
+
+.menuFoot {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+  margin-top: auto;
+  padding-top: var(--space-7);
+}
+
+.menuCta {
+  width: 100%;
+}
+
+
+@media (width < 420px) {
+  .menuLabel {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+
+  .menuLinks a {
+    padding: var(--space-4) 0;
+  }
+}
+
+@media (width < 768px) and (height < 640px) {
+  .menuLinks a {
+    padding: var(--space-3) 0;
+  }
+
+  .menuLabel {
+    font-size: 1.625rem;
+    line-height: 2rem;
+  }
+
+  .menuFoot {
+    padding-top: var(--space-5);
+  }
+}
